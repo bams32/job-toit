@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AfriConnect - Services Subsahariens Maroc</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e9ecef;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #FF6B35, #F7931E);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .auth-section {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: #FF6B35;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e55a2b;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #FF6B35;
+            border: 1px solid #FF6B35;
+        }
+
+        .btn-outline:hover {
+            background: #FF6B35;
+            color: white;
+        }
+
+        /* Search Section */
+        .search-section {
+            background: white;
+            padding: 20px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .search-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 12px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: #FF6B35;
+        }
+
+        .city-select {
+            padding: 14px 18px;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            font-size: 16px;
+            outline: none;
+            background: white;
+            cursor: pointer;
+            min-width: 160px;
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* Category Cards */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #e9ecef;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--card-color);
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        /* Remplacer les classes CSS de catégories existantes */
+        .category-card.work {
+            --card-color: #4CAF50;
+        }
+
+        .category-card.housing {
+            --card-color: #FF6B35;
+        }
+
+        .category-card.services {
+            --card-color: #2196F3;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            background: var(--card-color);
+            color: white;
+        }
+
+        .category-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 4px;
+        }
+
+        .category-subtitle {
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        .category-description {
+            color: #495057;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Popular Categories Section */
+        .popular-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .popular-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 16px;
+            max-width: 600px;
+        }
+
+        .popular-item {
+            background: white;
+            border-radius: 8px;
+            padding: 20px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #e9ecef;
+        }
+
+        .popular-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .popular-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 12px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .popular-label {
+            font-size: 12px;
+            color: #6c757d;
+            font-weight: 500;
+            text-transform: uppercase;
+            line-height: 1.3;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: none;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e9ecef;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .service-image {
+            height: 200px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #adb5bd;
+            position: relative;
+        }
+
+        .service-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #FF6B35;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .service-content {
+            padding: 20px;
+        }
+
+        .service-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .service-location {
+            color: #6c757d;
+            font-size: 14px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .service-hours {
+            color: #868e96;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .service-price {
+            color: #FF6B35;
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+
+        .service-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .tag {
+            background: #f8f9fa;
+            color: #6c757d;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+
+        .whatsapp-btn:hover {
+            background: #128C7E;
+        }
+
+        .call-btn {
+            background: #2196F3;
+            color: white;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .call-btn:hover {
+            background: #1976D2;
+        }
+
+        /* Back Button */
+        .back-btn {
+            background: #6c757d;
+            color: white;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .back-btn:hover {
+            background: #5a6268;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(2px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #adb5bd;
+        }
+
+        .close:hover {
+            color: #6c757d;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #495057;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: #FF6B35;
+        }
+
+        textarea.form-control {
+            height: 100px;
+            resize: vertical;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+        }
+
+        .dashboard-header {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e9ecef;
+        }
+
+        .welcome-message {
+            color: #2c3e50;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            border: 1px solid #e9ecef;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #FF6B35;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: #6c757d;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .my-services {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid #e9ecef;
+        }
+
+        .services-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .services-header h2 {
+            color: #2c3e50;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .service-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .service-info h4 {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .service-info p {
+            color: #6c757d;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .service-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #212529;
+        }
+
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        /* Messages */
+        .error-message {
+            background: #fff5f5;
+            color: #c53030;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin: 12px 0;
+            border-left: 4px solid #c53030;
+            font-size: 14px;
+        }
+
+        .success-message {
+            background: #f0fff4;
+            color: #38a169;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin: 12px 0;
+            border-left: 4px solid #38a169;
+            font-size: 14px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 16px;
+                padding: 0 16px;
+            }
+
+            .auth-section {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .search-bar {
+                flex-direction: column;
+            }
+
+            .city-select {
+                min-width: auto;
+            }
+
+            .main-container {
+                padding: 20px 16px;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                margin: 10% auto;
+                padding: 24px;
+            }
+
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .services-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+
+            .service-item {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+
+            .service-actions {
+                justify-content: center;
+            }
+
+            /* Ajuster le padding du main-container pour la navigation mobile */
+            .main-container {
+                padding-bottom: 80px;
+            }
+        }
+
+        /* Navigation mobile en bas (style WhatsApp) */
+        .mobile-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #e9ecef;
+            padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+            z-index: 1000;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            display: none; /* Caché par défaut, visible seulement sur mobile */
+        }
+
+        .mobile-nav-grid {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex: 1;
+            max-width: 80px;
+            text-decoration: none;
+            color: #666;
+        }
+
+        .mobile-nav-item:hover {
+            background: #f8f9fa;
+        }
+
+        .mobile-nav-item.active {
+            color: #FF6B35;
+            background: #fff5f2;
+        }
+
+        .mobile-nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+            line-height: 1;
+        }
+
+        .mobile-nav-label {
+            font-size: 11px;
+            font-weight: 500;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        /* Afficher la navigation mobile seulement sur les petits écrans */
+        @media (max-width: 768px) {
+            .mobile-nav {
+                display: block;
+            }
+        }
+
+        /* Ajouter dans la section <style> après les styles existants de .service-image */
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .service-card:hover .image-overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo">🌍</div>
+                <div class="logo-text">AfriConnect</div>
+            </div>
+            <div class="auth-section" id="authButtons">
+                <button class="btn btn-outline" onclick="showLogin()">Se connecter</button>
+                <button class="btn btn-primary" onclick="showRegister()">Devenir prestataire</button>
+            </div>
+            <div class="auth-section" id="userMenu" style="display: none;">
+                <button class="btn btn-primary" onclick="showDashboard()">Mon espace</button>
+                <button class="btn btn-outline" onclick="logout()">Déconnexion</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="search-container">
+            <div class="search-bar">
+                <input type="text" class="search-input" placeholder="Rechercher sur AfriConnect..." id="searchInput">
+                <select class="city-select" id="citySelect">
+                    <option value="">Toutes les villes</option>
+                    <option value="casablanca">Casablanca</option>
+                    <option value="rabat">Rabat-Salé</option>
+                    <option value="fes">Fès-Meknès</option>
+                    <option value="marrakech">Marrakech</option>
+                    <option value="agadir">Agadir</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Main Content Views -->
+        <div id="mainContent">
+            <button class="back-btn" id="backBtn" onclick="showCategories()">← Retour</button>
+
+            <!-- Categories -->
+            <div id="categoriesView">
+                <div class="categories-grid">
+                    <div class="category-card work" onclick="showServices('work')">
+                        <div class="category-header">
+                            <div class="category-icon">💼</div>
+                            <div>
+                                <div class="category-title">Travail & Emploi</div>
+                                <div class="category-subtitle">Jobs & Opportunités</div>
+                            </div>
+                        </div>
+                        <div class="category-description">
+                            Offres d'emploi, services domestiques, garde d'enfants, ménage et petits boulots.
+                        </div>
+                    </div>
+
+                    <div class="category-card housing" onclick="showServices('housing')">
+                        <div class="category-header">
+                            <div class="category-icon">🏠</div>
+                            <div>
+                                <div class="category-title">Logement & Habitat</div>
+                                <div class="category-subtitle">Location & Colocation</div>
+                            </div>
+                        </div>
+                        <div class="category-description">
+                            Appartements, chambres, colocations et solutions d'hébergement abordables.
+                        </div>
+                    </div>
+
+                    <div class="category-card services" onclick="showServices('services')">
+                        <div class="category-header">
+                            <div class="category-icon">🔧</div>
+                            <div>
+                                <div class="category-title">Services & Artisanat</div>
+                                <div class="category-subtitle">Dépannage & Création</div>
+                            </div>
+                        </div>
+                        <div class="category-description">
+                            Réparations, bricolage, couture, coiffure, cuisine et services personnalisés.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Popular Categories -->
+                <div class="popular-section">
+                    <h2 class="section-title">Catégories populaires</h2>
+                    <div class="popular-grid">
+                        <div class="popular-item" onclick="showServices('work')">
+                            <div class="popular-icon" style="background: #4CAF50;">👷‍♀️</div>
+                            <div class="popular-label">Emplois<br>Domestiques</div>
+                        </div>
+                        <div class="popular-item" onclick="showServices('housing')">
+                            <div class="popular-icon" style="background: #FF6B35;">🏠</div>
+                            <div class="popular-label">Colocations<br>Abordables</div>
+                        </div>
+                        <div class="popular-item" onclick="showServices('services')">
+                            <div class="popular-icon" style="background: #2196F3;">�</div>
+                            <div class="popular-label">Réparations<br>& Dépannage</div>
+                        </div>
+                        <div class="popular-item" onclick="showServices('services')">
+                            <div class="popular-icon" style="background: #9C27B0;">💇‍♀️</div>
+                            <div class="popular-label">Coiffure<br>Domicile</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="services-grid" id="servicesView"></div>
+        </div>
+
+        <!-- Vendor Dashboard -->
+        <div class="dashboard" id="dashboardView">
+            <div class="dashboard-header">
+                <div class="welcome-message" id="welcomeMessage">Bienvenue !</div>
+                <button class="btn btn-primary" onclick="showAddService()">+ Devenir Prestataire</button>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalServices">0</div>
+                    <div class="stat-label">Services actifs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalViews">0</div>
+                    <div class="stat-label">Vues totales</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalContacts">0</div>
+                    <div class="stat-label">Contacts reçus</div>
+                </div>
+            </div>
+
+            <div class="my-services">
+                <div class="services-header">
+                    <h2>Mes Services</h2>
+                    <button class="btn btn-outline" onclick="showCategories()">Retour accueil</button>
+                </div>
+                <div id="myServicesList">
+                    <div style="text-align: center; padding: 40px; color: #6c757d;">
+                        Chargement...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals (Login, Register, Add Service) -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2 style="margin-bottom: 20px; color: #2c3e50;">Connexion</h2>
+            <div id="loginMessage"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-control" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input type="password" class="form-control" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Se connecter</button>
+            </form>
+            <p style="text-align: center; margin-top: 16px; color: #6c757d;">
+                Nouveau prestataire ? <a href="#" onclick="closeModal('loginModal'); showRegister();" style="color: #FF6B35;">S'inscrire</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2 style="margin-bottom: 20px; color: #2c3e50;">Devenir prestataire</h2>
+            <div id="registerMessage"></div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Nom complet</label>
+                    <input type="text" class="form-control" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-control" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Téléphone WhatsApp</label>
+                    <input type="tel" class="form-control" id="registerPhone" placeholder="+212 6XX XXX XXX" required>
+                </div>
+                <div class="form-group">
+                    <label>Ville principale</label>
+                    <select class="form-control" id="registerCity" required>
+                        <option value="">Choisir une ville</option>
+                        <option value="casablanca">Casablanca</option>
+                        <option value="rabat">Rabat-Salé</option>
+                        <option value="fes">Fès-Meknès</option>
+                        <option value="marrakech">Marrakech</option>
+                        <option value="agadir">Agadir</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input type="password" class="form-control" id="registerPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Créer mon compte</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Service Modal -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <span class="close" onclick="closeModal('serviceModal')">&times;</span>
+            <h2 style="margin-bottom: 20px; color: #2c3e50;">Devenir Prestataire</h2>
+            <p style="color: #6c757d; margin-bottom: 24px;">Rejoignez notre communauté de prestataires et développez votre activité</p>
+            <div id="serviceMessage"></div>
+            <form id="serviceForm">
+                <div class="form-group">
+                    <label>Nom complet</label>
+                    <input type="text" class="form-control" id="providerName" required placeholder="Ex: Fatou Diallo">
+                </div>
+                <div class="form-group">
+                    <label>Numéro WhatsApp</label>
+                    <input type="tel" class="form-control" id="providerPhone" required placeholder="+212 6XX XXX XXX">
+                </div>
+                <div class="form-group">
+                    <label>Service que vous proposez</label>
+                    <textarea class="form-control" id="providerService" required placeholder="Ex: Ménage à domicile, Garde d'enfants, Plomberie..." style="height: 80px;"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Devenir Prestataire</button>
+                <p style="text-align: center; margin-top: 12px; color: #6c757d; font-size: 13px;">
+                    En vous inscrivant, vous acceptez nos conditions d'utilisation
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        /*
+        ✅ VOTRE GOOGLE FORM EST CONFIGURÉ !
+        
+        URL du formulaire : https://forms.gle/uZScRyrChbSoSG8S7
+        
+        📋 CHAMPS DÉTECTÉS :
+        1. Nom complet
+        2. Domaine d'activité  
+        3. Numéro WhatsApp
+        4. Villes (sélection)
+        5. Consentement RGPD
+        
+        🔧 POUR FINALISER L'INTÉGRATION :
+        
+        1️⃣ Ouvrez ce lien dans un nouvel onglet :
+        https://stefano-dm.github.io/google-forms-id-finder/
+        
+        2️⃣ Collez votre URL : https://forms.gle/uZScRyrChbSoSG8S7
+        
+        3️⃣ L'outil vous donnera les entry IDs de chaque champ
+        
+        4️⃣ Remplacez dans le code JavaScript :
+        - entry.123456789 → ID réel du champ "Nom complet"
+        - entry.987654321 → ID réel du champ "Domaine d'activité"  
+        - entry.456789123 → ID réel du champ "Numéro WhatsApp"
+        - entry.111222333 → ID réel du champ "Villes"
+        - entry.444555666 → ID réel du champ "Consentement RGPD"
+        
+        🚀 Une fois fait, votre formulaire enverra automatiquement 
+        les inscriptions vers votre Google Sheet !
+        */
+        
+        // Simulation du stockage local pour la démo
+        let currentUser = null;
+        let allServices = [];
+
+        // Données de démo
+        const demoServices = [
+            // CATÉGORIE TRAVAIL & EMPLOI
+            {
+                id: "1",
+                title: "Aide ménagère expérimentée",
+                category: "work",
+                description: "Femme de ménage sérieuse et disponible. Nettoyage maisons et bureaux, repassage.",
+                location: "Hay Mohammadi, Casablanca",
+                price: "80-120 DH/jour",
+                hours: "8h-17h du lundi au samedi",
+                tags: ["Ménage", "Repassage", "Sérieuse"],
+                badge: "Expérimentée",
+                phone: "+212661123456",
+                userId: "demo1",
+                userName: "Fatou Diallo",
+                views: 125,
+                contacts: 23,
+                image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400&h=250&fit=crop"
+            },
+            {
+                id: "2",
+                title: "Garde d'enfants",
+                category: "work", 
+                description: "Nounou expérimentée pour garde d'enfants à domicile. Disponible en soirée et week-end.",
+                location: "Youssoufia, Rabat",
+                price: "60 DH/heure",
+                hours: "Selon besoin",
+                tags: ["Nounou", "Soirée", "Week-end"],
+                badge: "Expérimentée",
+                phone: "+212664456789",
+                userId: "demo2",
+                userName: "Aminata Koné",
+                views: 94,
+                contacts: 31,
+                image: "https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=400&h=250&fit=crop"
+            },
+            {
+                id: "3",
+                title: "Chauffeur privé",
+                category: "work",
+                description: "Conducteur expérimenté disponible pour courses, aéroport, voyages. Véhicule propre.",
+                location: "Maarif, Casablanca",
+                price: "150-300 DH/jour",
+                hours: "6h-22h tous les jours",
+                tags: ["Aéroport", "Courses", "Ponctuel"],
+                badge: "Véhiculé",
+                phone: "+212665234567",
+                userId: "demo3",
+                userName: "Ibrahim Touré",
+                views: 78,
+                contacts: 19,
+                image: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400&h=250&fit=crop"
+            },
+            {
+                id: "4",
+                title: "Aide cuisine restaurant",
+                category: "work",
+                description: "Cherche emploi comme aide cuisinier. Expérience en cuisine africaine et marocaine.",
+                location: "Agdal, Rabat",
+                price: "2500-3000 DH/mois",
+                hours: "Disponible immédiatement",
+                tags: ["Cuisine", "Restaurant", "Polyvalent"],
+                badge: "Motivé",
+                phone: "+212666345678",
+                userId: "demo4",
+                userName: "Moussa Camara",
+                views: 56,
+                contacts: 12,
+                image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=250&fit=crop"
+            },
+            
+            // CATÉGORIE LOGEMENT & HABITAT
+            {
+                id: "5",
+                title: "Chambre meublée à louer",
+                category: "housing",
+                description: "Belle chambre dans appartement partagé, cuisine équipée, proche transports.",
+                location: "Takaddoum, Rabat",
+                price: "1200-1500 DH/mois",
+                hours: "Visite sur RDV",
+                tags: ["Meublée", "Transports", "Partagé"],
+                badge: "Disponible",
+                phone: "+212662234567",
+                userId: "demo5", 
+                userName: "Aïcha Traoré",
+                views: 89,
+                contacts: 18,
+                image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=250&fit=crop"
+            },
+            {
+                id: "6",
+                title: "Studio étudiant",
+                category: "housing",
+                description: "Petit studio meublé parfait pour étudiant. Cuisine, douche, proche université.",
+                location: "Agdal, Rabat",
+                price: "2000 DH/mois",
+                hours: "Visite après 14h",
+                tags: ["Studio", "Étudiant", "Université"],
+                badge: "Meublé",
+                phone: "+212665567890",
+                userId: "demo6",
+                userName: "Mariam Camara",
+                views: 76,
+                contacts: 15,
+                image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400&h=250&fit=crop"
+            },
+            {
+                id: "7",
+                title: "Appartement 2 pièces",
+                category: "housing",
+                description: "F2 au 3ème étage, salon, chambre, cuisine équipée. Quartier calme et sécurisé.",
+                location: "Hay Riad, Rabat",
+                price: "3500 DH/mois",
+                hours: "Visite le week-end",
+                tags: ["F2", "Calme", "Sécurisé"],
+                badge: "Familial",
+                phone: "+212667456789",
+                userId: "demo7",
+                userName: "Ousmane Diop",
+                views: 112,
+                contacts: 28,
+                image: "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=400&h=250&fit=crop"
+            },
+            {
+                id: "8",
+                title: "Colocation femmes",
+                category: "housing",
+                description: "Cherche colocataire féminine pour partager appartement 3 pièces bien situé.",
+                location: "Gueliz, Marrakech",
+                price: "1800 DH/mois",
+                hours: "Contact après 18h",
+                tags: ["Femmes", "Colocation", "Bien situé"],
+                badge: "Recherche",
+                phone: "+212668567890",
+                userId: "demo8",
+                userName: "Kadija Sow",
+                views: 63,
+                contacts: 14,
+                image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=250&fit=crop"
+            },
+            
+            // CATÉGORIE SERVICES & ARTISANAT
+            {
+                id: "9",
+                title: "Réparation électroménager",
+                category: "services",
+                description: "Réparation tous appareils : frigo, machine à laver, four. Devis gratuit.",
+                location: "Derb Ghallef, Casablanca",
+                price: "50-300 DH selon panne",
+                hours: "9h-18h tous les jours",
+                tags: ["Réparation", "Devis gratuit", "Rapide"],
+                badge: "Professionnel",
+                phone: "+212663345678",
+                userId: "demo9",
+                userName: "Khadija Bamba",
+                views: 67,
+                contacts: 12,
+                image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400&h=250&fit=crop"
+            },
+            {
+                id: "10",
+                title: "Coiffure à domicile",
+                category: "services",
+                description: "Coiffeuse professionnelle se déplace chez vous. Coupe, brushing, coiffures de mariage.",
+                location: "Médina, Fès",
+                price: "80-250 DH",
+                hours: "Sur RDV - Flexible",
+                tags: ["Domicile", "Mariage", "Professionnel"],
+                badge: "Mobile",
+                phone: "+212666678901",
+                userId: "demo10",
+                userName: "Seynabou Fall",
+                views: 52,
+                contacts: 9,
+                image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=400&h=250&fit=crop"
+            },
+            {
+                id: "11",
+                title: "Couture et retouches",
+                category: "services",
+                description: "Couturière expérimentée pour créations et retouches. Vêtements traditionnels et modernes.",
+                location: "Hay Hassani, Casablanca",
+                price: "30-200 DH selon travail",
+                hours: "14h-19h Lun-Sam",
+                tags: ["Couture", "Retouches", "Traditionnel"],
+                badge: "Créatrice",
+                phone: "+212669789012",
+                userId: "demo11",
+                userName: "Bineta Niang",
+                views: 84,
+                contacts: 22,
+                image: "https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&h=250&fit=crop"
+            },
+            {
+                id: "12",
+                title: "Plomberie dépannage",
+                category: "services",
+                description: "Plombier disponible pour fuites, débouchage, installation. Intervention rapide.",
+                location: "Salé, Rabat",
+                price: "100-400 DH",
+                hours: "24h/24 urgences",
+                tags: ["Plomberie", "Urgence", "Débouchage"],
+                badge: "24h/24",
+                phone: "+212670890123",
+                userId: "demo12",
+                userName: "Mamadou Cissé",
+                views: 93,
+                contacts: 17,
+                image: "https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=400&h=250&fit=crop"
+            },
+            {
+                id: "13",
+                title: "Cuisine événements",
+                category: "services",
+                description: "Chef à domicile pour vos événements. Spécialités africaines et fusion. Menu personnalisé.",
+                location: "Souissi, Rabat",
+                price: "200-500 DH/personne",
+                hours: "Sur commande 48h avant",
+                tags: ["Chef", "Événements", "Africain"],
+                badge: "Chef privé",
+                phone: "+212671901234",
+                userId: "demo13",
+                userName: "Fatoumata Keita",
+                views: 71,
+                contacts: 26,
+                image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=250&fit=crop"
+            },
+            {
+                id: "14",
+                title: "Massage thérapeutique",
+                category: "services",
+                description: "Masseur professionnel, techniques africaines traditionnelles. Relaxation et bien-être.",
+                location: "Hassan, Rabat",
+                price: "150-300 DH/séance",
+                hours: "10h-20h sur RDV",
+                tags: ["Massage", "Thérapeutique", "Traditionnel"],
+                badge: "Bien-être",
+                phone: "+212672012345",
+                userId: "demo14",
+                userName: "Abdoulaye Ba",
+                views: 45,
+                contacts: 8,
+                image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=400&h=250&fit=crop"
+            }
+        ];
+
+        // Initialisation
+        window.addEventListener('DOMContentLoaded', function() {
+            // Forcer la mise à jour des données de démo (pour voir les nouveaux services)
+            localStorage.setItem('africonnect_services', JSON.stringify(demoServices));
+            
+            // Vérifier si utilisateur connecté
+            const savedUser = localStorage.getItem('africonnect_user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateAuthUI(true);
+            }
+            
+            loadAllServices();
+        });
+
+        // Gestion de l'authentification
+        function updateAuthUI(isLoggedIn) {
+            const authButtons = document.getElementById('authButtons');
+            const userMenu = document.getElementById('userMenu');
+            
+            if (isLoggedIn && currentUser) {
+                authButtons.style.display = 'none';
+                userMenu.style.display = 'flex';
+            } else {
+                authButtons.style.display = 'flex';
+                userMenu.style.display = 'none';
+            }
+        }
+
+        // Fonctions des modales
+        window.showLogin = function() {
+            document.getElementById('loginModal').style.display = 'block';
+        }
+
+        window.showRegister = function() {
+            document.getElementById('registerModal').style.display = 'block';
+        }
+
+        window.closeModal = function(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            clearMessages();
+        }
+
+        function clearMessages() {
+            const messages = document.querySelectorAll('[id$="Message"]');
+            messages.forEach(msg => msg.innerHTML = '');
+        }
+
+        // Connexion
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simulation de connexion
+            const users = JSON.parse(localStorage.getItem('africonnect_users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = { uid: user.id, email: user.email, displayName: user.name };
+                localStorage.setItem('africonnect_user', JSON.stringify(currentUser));
+                updateAuthUI(true);
+                closeModal('loginModal');
+                showNotification('Connexion réussie !', 'success');
+            } else {
+                document.getElementById('loginMessage').innerHTML = 
+                    '<div class="error-message">Email ou mot de passe incorrect</div>';
+            }
+        });
+
+        // Inscription
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = {
+                id: Date.now().toString(),
+                name: document.getElementById('registerName').value,
+                email: document.getElementById('registerEmail').value,
+                phone: document.getElementById('registerPhone').value,
+                city: document.getElementById('registerCity').value,
+                password: document.getElementById('registerPassword').value
+            };
+            
+            const users = JSON.parse(localStorage.getItem('africonnect_users') || '[]');
+            
+            // Vérifier si l'email existe déjà
+            if (users.find(u => u.email === formData.email)) {
+                document.getElementById('registerMessage').innerHTML = 
+                    '<div class="error-message">Cet email est déjà utilisé</div>';
+                return;
+            }
+            
+            users.push(formData);
+            localStorage.setItem('africonnect_users', JSON.stringify(users));
+            
+            currentUser = { uid: formData.id, email: formData.email, displayName: formData.name };
+            localStorage.setItem('africonnect_user', JSON.stringify(currentUser));
+            
+            updateAuthUI(true);
+            closeModal('registerModal');
+            showNotification('Compte créé avec succès ! Vous pouvez maintenant ajouter vos services.', 'success');
+        });
+
+        // Déconnexion
+        window.logout = function() {
+            currentUser = null;
+            localStorage.removeItem('africonnect_user');
+            updateAuthUI(false);
+            showCategories();
+            showNotification('Déconnexion réussie', 'success');
+        }
+
+        // Affichage des catégories
+        window.showCategories = function() {
+            document.getElementById('mainContent').style.display = 'block';
+            document.getElementById('dashboardView').style.display = 'none';
+            document.getElementById('categoriesView').style.display = 'block';
+            document.getElementById('servicesView').style.display = 'none';
+            document.getElementById('backBtn').style.display = 'none';
+        }
+
+        function loadAllServices() {
+            allServices = JSON.parse(localStorage.getItem('africonnect_services') || '[]');
+        }
+
+        // Remplacer la fonction displayServices existante
+        function displayServices(services) {
+            const container = document.getElementById('servicesView');
+            
+            if (services.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: #6c757d;">
+                        <h3 style="margin-bottom: 16px;">Aucun service dans cette catégorie</h3>
+                        <p style="margin-bottom: 24px;">Soyez le premier à proposer vos services !</p>
+                        <button class="btn btn-primary" onclick="showRegister()">Devenir prestataire</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = services.map(service => `
+                <div class="service-card" onclick="incrementViews('${service.id}')">
+                    <div class="service-image" style="background-image: url('${service.image || ''}'); background-size: cover; background-position: center;">
+                        ${!service.image ? getCategoryIcon(service.category) : ''}
+                        ${service.badge ? `<div class="service-badge">${service.badge}</div>` : ''}
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">${service.title}</h3>
+                        <div class="service-location">📍 ${service.location}</div>
+                        <div class="service-hours">🕐 ${service.hours}</div>
+                        <div class="service-price">${service.price}</div>
+                        ${service.tags.length > 0 ? `
+                            <div class="service-tags">
+                                ${service.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                            </div>
+                        ` : ''}
+                        <div class="contact-buttons">
+                            <button class="whatsapp-btn" onclick="event.stopPropagation(); contactWhatsApp('${service.phone}', '${service.title}', '${service.id}')">
+                                💬 WhatsApp
+                            </button>
+                            <button class="call-btn" onclick="event.stopPropagation(); callDirect('${service.phone}')">
+                                📞
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Fonction pour afficher les services par catégorie
+        window.showServices = function(category) {
+            console.log('showServices appelé avec catégorie:', category);
+            
+            const filteredServices = allServices.filter(service => service.category === category);
+            console.log('Services filtrés pour', category, ':', filteredServices.length);
+            
+            document.getElementById('categoriesView').style.display = 'none';
+            document.getElementById('servicesView').style.display = 'grid';
+            document.getElementById('backBtn').style.display = 'block';
+            
+            displayServices(filteredServices);
+        }
+
+        // Fonction pour la navigation mobile
+        window.showMobileCategory = function(category) {
+            // Mettre à jour l'état actif des boutons
+            document.querySelectorAll('.mobile-nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            if (category === 'categories') {
+                document.querySelector('[data-section="categories"]').classList.add('active');
+                showCategories();
+            } else {
+                document.querySelector(`[data-section="${category}"]`).classList.add('active');
+                showServices(category);
+            }
+        }
+
+        // Corriger la fonction getCategoryIcon pour les nouvelles catégories
+        function getCategoryIcon(category) {
+            const icons = {
+                'work': '💼',
+                'housing': '🏠', 
+                'services': '🔧'
+            };
+            return icons[category] || '🏪';
+        }
+
+        // Fonction de notification
+        function showNotification(message, type = 'info') {
+            // Créer une notification temporaire
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 16px 20px;
+                border-radius: 8px;
+                color: white;
+                font-weight: 500;
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+                max-width: 300px;
+            `;
+            
+            switch(type) {
+                case 'success':
+                    notification.style.background = '#28a745';
+                    break;
+                case 'error':
+                    notification.style.background = '#dc3545';
+                    break;
+                default:
+                    notification.style.background = '#007bff';
+            }
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Supprimer après 3 secondes
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+    </script>
+
+    <!-- Navigation mobile en bas (style WhatsApp) -->
+    <nav class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-grid">
+            <div class="mobile-nav-item active" onclick="showCategories()" data-section="categories">
+                <div class="mobile-nav-icon">🏠</div>
+                <div class="mobile-nav-label">Accueil</div>
+            </div>
+            <div class="mobile-nav-item" onclick="showMobileCategory('work')" data-section="work">
+                <div class="mobile-nav-icon">💼</div>
+                <div class="mobile-nav-label">Travail</div>
+            </div>
+            <div class="mobile-nav-item" onclick="showMobileCategory('housing')" data-section="housing">
+                <div class="mobile-nav-icon">🏠</div>
+                <div class="mobile-nav-label">Logement</div>
+            </div>
+            <div class="mobile-nav-item" onclick="showMobileCategory('services')" data-section="services">
+                <div class="mobile-nav-icon">�</div>
+                <div class="mobile-nav-label">Services</div>
+            </div>
+        </div>
+    </nav>
+</body>
+</html>
